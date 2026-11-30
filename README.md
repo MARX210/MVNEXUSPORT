@@ -5,14 +5,14 @@ Site estático (HTML, CSS e JavaScript), sem build. Fundo em partículas com thr
 ## Estrutura
 - `index.html`: conteúdo (sobre, tecnologias, formação, contato)
 - `css/style.css`: estilos (mobile first)
-- `js/data.js`: **seus dados**: contato, lista de projetos (`WORKS`) e detalhes de cada um (`DET`)
+- `js/data.js`: **seus dados**: contato e lista de projetos (`WORKS`)
 - `js/main.js`: comportamento (partículas, filtros, janela de projeto)
 - `assets/`: imagens e o vídeo da logo
 
 ## Adicionar ou editar um projeto
-1. Coloque a imagem de capa em `assets/` (ideal: 640×400, formato .webp ou .jpg).
-2. Em `js/data.js`, copie uma linha de `WORKS` e ajuste `title`, `cat`, `desc`, `url` e `img` (ex.: `"assets/meu-projeto.webp"`).
-3. Em `DET`, use o mesmo título como chave para preencher problema (`p`), funcionalidades (`f`), tecnologias (`t`) e status (`s`).
+1. Coloque os prints em `assets/shots/` (computador 1200x750, celular 540x1169, .webp).
+2. Em `js/data.js`, copie um item de `WORKS` e ajuste os campos (explicados no topo do arquivo).
+3. `wip` coloca o projeto em "Em andamento". `FEATURED` define os destaques.
 4. Faça commit e push: a Vercel publica sozinha.
 
 ## Publicar (GitHub + Vercel)

@@ -1,28 +1,59 @@
-const $=s=>document.querySelector(s);
-let extra=[];try{extra=JSON.parse(localStorage.getItem("mvx")||"[]")}catch(e){}
-const all=()=>[...WORKS,...extra];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const slug=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cat="Todos",more=false;
-function mock(w,h){const g=w.url?w.url.replace(/^https?:\/\//,"").replace(/\/$/,""):"em breve";return `<div class="mk" style="--h:${h}"><div class="bar"><i></i><i></i><i></i><em>${g}</em></div><div class="bd"><b></b><s></s><s></s><div class="bl"><u></u><u></u><u></u></div></div></div><span class="ini">${w.title.slice(0,2).toUpperCase()}</span>`}
+const live=w=>w.url&&!/github\.com/.test(w.url);
+const browser=w=>`<span class="win"><span class="bar"><i></i><i></i><i></i></span><img src="${esc(w.d)}" alt="${esc(w.title)} na tela do computador" loading="lazy" width="1200" height="750"></span>`;
+const phone=w=>`<span class="phone"><img src="${esc(w.m)}" alt="${esc(w.title)} na tela do celular" loading="lazy" width="540" height="1169"></span>`;
+const ART={
+ agenda:'<rect x="70" y="40" width="180" height="130" rx="14"/><path d="M70 74h180M112 28v26M208 28v26"/><g class="f"><rect x="90" y="90" width="38" height="24" rx="6"/><rect x="141" y="90" width="38" height="58" rx="6" opacity=".55"/><rect x="192" y="124" width="38" height="24" rx="6"/></g>',
+ loja:'<rect x="72" y="42" width="66" height="122" rx="14"/><path d="M96 54h18"/><rect x="158" y="56" width="92" height="40" rx="10"/><rect x="158" y="110" width="92" height="40" rx="10"/><g class="f"><circle cx="178" cy="76" r="8"/><circle cx="178" cy="130" r="8" opacity=".55"/><rect x="196" y="72" width="38" height="8" rx="4"/><rect x="196" y="126" width="26" height="8" rx="4" opacity=".55"/></g>',
+ casa:'<path d="M88 98 160 40l72 58M104 88v78h112V88"/><path d="m134 128 19 19 36-40" stroke-width="9"/><g class="f"><circle cx="262" cy="52" r="6"/><circle cx="58" cy="142" r="9" opacity=".55"/><circle cx="256" cy="150" r="4"/></g>',
+ voz:'<circle cx="160" cy="100" r="34"/><circle cx="160" cy="100" r="56" opacity=".5"/><path d="M58 86v28M76 70v60M244 70v60M262 86v28" stroke-width="7"/><g class="f"><circle cx="160" cy="100" r="14"/></g>',
+ produtos:'<path d="M92 76h50v90H92zM100 76V56h34v20M178 96h50v70h-50zM186 96V80h34v16"/><g class="f"><rect x="102" y="106" width="30" height="30" rx="6"/><rect x="188" y="118" width="30" height="24" rx="6" opacity=".55"/></g><path d="M64 166h192"/>',
+ cenas:'<rect x="44" y="70" width="44" height="64" rx="8" opacity=".35"/><rect x="86" y="62" width="52" height="80" rx="8" opacity=".65"/><rect x="128" y="48" width="64" height="108" rx="10"/><rect x="182" y="62" width="52" height="80" rx="8" opacity=".65"/><rect x="232" y="70" width="44" height="64" rx="8" opacity=".35"/><path class="f" d="m148 82 32 20-32 20z"/>'};
+function cover(w){
+  const src=w.d||w.img;
+  if(src)return `<span class="cov"><img src="${esc(src)}" alt="" loading="lazy"${w.pos?` style="object-position:${esc(w.pos)}"`:""}></span>`;
+  if(w.m)return `<span class="cov solo" style="--c:${w.c}">${phone(w)}</span>`;
+  return `<span class="cov type" style="--c:${w.c}">${ART[w.art]?`<svg viewBox="0 0 320 200" aria-hidden="true">${ART[w.art]}</svg>`:`<b>${esc(w.title)}</b>`}</span>`}
 function render(){
-  const a=all(),cats=["Todos",...new Set(a.map(w=>w.cat))];
-  $("#fl").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}">${c}</button>`).join("");
-  $("#fl").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.textContent;render()});
-  const fl=a.filter(w=>cat==="Todos"||w.cat===cat),lim=more?fl.length:6;
-  $("#more").style.display=fl.length>6?"":"none";$("#more").textContent=more?"Ver menos":"Ver mais ("+(fl.length-6)+")";
-  $("#wk").innerHTML=fl.slice(0,lim).map(w=>{const k=a.indexOf(w),h=(k*47+260)%360,bg=w.img?`background-image:url('${w.img}')`:`background-image:linear-gradient(135deg,hsl(${h} 70% 28%),hsl(${(h+50)%360} 80% 12%))`;
-    return `<div class="card rv" tabindex="0" role="button" data-i="${k}"><div class="cov" style="${bg}">${w.img?"":mock(w,h)}</div><div class="t"><small>${w.cat}</small><h3>${w.title}</h3><p>${w.desc||""}</p><p class="mo">Ver detalhes →</p></div></div>`}).join("");
-  $("#cnt").textContent=a.length;$("#ctr").textContent=String(a.length).padStart(2,"0");
-  document.querySelectorAll(".card").forEach(c=>{c.onclick=()=>openP(+c.dataset.i);c.onkeydown=e=>{if(e.key==="Enter")openP(+c.dataset.i)}});
-  tilt();observe();
+  const a=WORKS,cats=["Todos",...new Set(a.map(w=>w.g))];
+  $("#fl").innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
+  $$("#fl button").forEach(b=>b.onclick=()=>{cat=b.textContent;more=false;render();$$("#fl button").find(x=>x.textContent===cat).focus()});
+  const fl=a.filter(w=>cat==="Todos"||w.g===cat),lim=more?fl.length:8;
+  $("#more").hidden=fl.length<=8;$("#more").textContent=more?"Ver menos":`Ver mais ${fl.length-8} trabalhos`;
+  $("#wk").innerHTML=fl.slice(0,lim).map(w=>`<button type="button" class="card" data-i="${a.indexOf(w)}">${cover(w)}<span class="t"><span class="meta">${esc(w.cat)}${w.status?` · ${esc(w.status)}`:""}</span><strong>${esc(w.title)}</strong><span class="ds">${esc(w.desc||"")}</span></span></button>`).join("");
+  $("#cnt").textContent=a.length;
 }
-function tilt(){if(!matchMedia("(hover:hover)").matches)return;document.querySelectorAll(".card").forEach(c=>{
-  c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.02)`};
-  c.onpointerleave=()=>c.style.transform=""})}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-function observe(){document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el))}
+$("#cases").innerHTML=FEATURED.map(n=>{const i=WORKS.findIndex(w=>w.title===n),w=WORKS[i];return `<article class="case" style="--c:${w.c}">
+<div class="stage">${browser(w)}${phone(w)}</div>
+<div class="info"><p class="meta">${w.cat} · ${w.status}</p><h3>${w.title}</h3><p>${w.desc}</p><div class="cta"><button type="button" class="btn w" data-i="${i}">Ver detalhes</button>${live(w)?`<a class="btn o" href="${w.url}" target="_blank" rel="noopener">Abrir projeto</a>`:""}</div></div></article>`}).join("");
+const W=WORKS.map((w,i)=>[w,i]).filter(x=>x[0].wip);
+W.unshift(...["AEE Conecta","Fusão Prime"].map(n=>{const i=WORKS.findIndex(w=>w.title===n);return[{...WORKS[i],wip:n==="AEE Conecta"?"Testes e ajustes no sistema implantado na DRE Altamira.":"Novas arenas, novos heróis e a versão para Android."},i]}));
+$("#cnt2").textContent=W.length;
+$("#wip").innerHTML=W.map(([w,i])=>`<button type="button" data-i="${i}" style="--c:${w.c}"><span class="dot"></span><strong>${w.title.split(" · ").pop()}</strong><span class="st">${w.status}</span><span class="ds">${w.wip}</span></button>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)openP(+b.dataset.i)});
+const md=$("#md");
+function openP(i,keep){const w=WORKS[i];if(!w)return;
+ const L=(t,r)=>r&&r.length?`<h4>${t}</h4><ul>${r.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+ let media;
+ if(w.video)media=`<video src="${esc(w.video)}" poster="${esc(w.img||"")}" controls playsinline muted loop autoplay></video>`;
+ else if(w.d||w.m)media=`<div class="gal" style="--c:${w.c}" tabindex="0" aria-label="Telas do projeto. Deslize para o lado.">${w.d?`<figure>${browser(w)}</figure>`:""}${w.m?`<figure class="fm">${phone(w)}</figure>`:""}</div>`;
+ else media=cover(w);
+ const gh=w.url&&!live(w);
+ $("#mb").innerHTML=`${media}<div class="body"><p class="meta">${esc(w.cat)}${w.status?" · "+esc(w.status):""}</p><h3 id="mt">${esc(w.title)}</h3><p>${esc(w.desc||"")}</p>${w.p?`<h4>Problema que resolve</h4><p>${esc(w.p)}</p>`:""}${L("Funcionalidades",w.f)}${w.t?`<h4>Tecnologias</h4><p>${w.t.map(esc).join(", ")}</p>`:""}<div class="cta">${live(w)?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Abrir projeto</a>`:""}${gh?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Ver código no GitHub</a>`:""}<a class="btn o" href="https://wa.me/${PROFILE.whatsapp}?text=${encodeURIComponent("Olá, Marx! Vi o projeto "+w.title+" no seu portfólio e quero conversar.")}" target="_blank" rel="noopener">Quero algo assim</a></div></div>`;
+ if(!md.open){md.showModal();md.focus({preventScroll:true})}md.scrollTop=0;if(!keep)history.replaceState(null,"","#projeto-"+slug(w.title));}
+md.addEventListener("close",()=>{$("#mb").innerHTML="";if(location.hash.startsWith("#projeto-"))history.replaceState(null,"",location.pathname+location.search)});
+$("#mx").onclick=()=>md.close();md.addEventListener("click",e=>{if(e.target===md)md.close()});
+function hp(){const m=location.hash.match(/^#projeto-(.+)$/);if(!m)return;const i=WORKS.findIndex(w=>slug(w.title)===m[1]);if(i>=0)openP(i,1)}
+addEventListener("hashchange",hp);
 $("#mq").innerHTML=Array(8).fill("<span>MV NEXUS</span><span>TECNOLOGIA</span><span>CÓDIGO</span><span>POSSIBILIDADES</span>").join("");
-$("#wa").href="https://wa.me/"+PROFILE.whatsapp;$("#gh").href=PROFILE.github;$("#em").href="mailto:"+PROFILE.email;
+$$(".wa").forEach(a=>a.href="https://wa.me/"+PROFILE.whatsapp+"?text="+encodeURIComponent("Olá, Marx! Vi seu portfólio e quero conversar."));
+$("#em").href="mailto:"+PROFILE.email;$("#mailtx").textContent=PROFILE.email;
+$("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(PROFILE.email);e.target.textContent="Copiado"}catch{e.target.textContent="Selecione o e-mail"}};
 $("#yr").textContent=new Date().getFullYear();
+/* fundo de partículas com a logo */
 function initGL(){try{
 if(matchMedia("(prefers-reduced-motion:reduce)").matches||!window.THREE)return false;
 const mob=matchMedia("(pointer:coarse)").matches||innerWidth<760,N=mob?128:512,F=THREE.FloatType,cv=document.createElement("canvas");
@@ -58,7 +89,7 @@ void main(){vec3 p=texture2D(tPos,ref).xyz;vec4 mv=modelViewMatrix*vec4(p,1.);vR
 fragmentShader:`uniform float time,uA;varying float vR;
 void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,0.,d);vec3 c=mix(vec3(.5,.35,1.),vec3(.9,.82,1.),pow(vR,3.));float sp=.65+.35*sin(time*3.+vR*40.);gl_FragColor=vec4(c,a*sp*uA);}`});
 const pts=new THREE.Points(g,ptM);pts.frustumCulled=false;grp.add(pts);
-const rs=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const s=Math.min(3.2*cam.aspect*.78/1.9,3.2*.46/1.19);grp.scale.setScalar(s);grp.position.y=.55;simM.uniforms.uK.value=1/s;splM.uniforms.uA.value=cam.aspect};
+const rs=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const s=Math.min(3.2*cam.aspect*.78/1.9,3.2*(h>w?.36:.29)/1.19);grp.scale.setScalar(s);grp.position.y=h>w?.62:.46;simM.uniforms.uK.value=1/s;splM.uniforms.uA.value=cam.aspect};
 rs();addEventListener("resize",rs);
 let mx=innerWidth/2,my=innerHeight/2,ox=mx,oy=my,last=performance.now(),time=0;
 addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY},{passive:true});addEventListener("touchmove",e=>{const t=e.touches[0];mx=t.clientX;my=t.clientY},{passive:true});
@@ -71,35 +102,9 @@ const u=simM.uniforms;u.tPos.value=first?tIni:P[pi].texture;first=false;u.tFlow.
 ptM.uniforms.tPos.value=P[pi].texture;ptM.uniforms.time.value=time;R.setRenderTarget(null);R.render(sc,cam)})();
 return true}catch(e){const c=document.querySelector("#bgv canvas");if(c)c.remove();return false}}
 window.GLOK=initGL();
-(function(){const bgv=$("#bgv");if(!window.GLOK)bgv.style.backgroundImage="url("+POSTER+")";let src=VIDEO;if(!src&&VIDEO_B64){try{const bin=atob(VIDEO_B64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);src=URL.createObjectURL(new Blob([u],{type:"video/mp4"}))}catch(e){}}if(!src)return;window.VSRC=src;const v=document.createElement("video");v.src=src;v.muted=v.defaultMuted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.autoplay=true;if(!window.GLOK)bgv.appendChild(v);v.play().catch(()=>{})})();
-/* mouse/touch reveal */
-const hero=$("#hero");
-hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--mx",e.clientX-r.left+"px");hero.style.setProperty("--my",e.clientY-r.top+"px")});
-/* scroll effects */
+if(!window.GLOK){$("#bgv").classList.add("still");$("#bgv").style.backgroundImage="url("+POSTER+")"}
 const mq=$("#mq"),bg=$("#bgv");
-function sc(){const d=mq.parentNode.getBoundingClientRect();mq.style.transform=`translateX(${(d.top-innerHeight)*.5}px)`;bg.style.opacity=Math.max(.2,1-scrollY/(innerHeight*.85))}
+function sc(){const d=mq.parentNode.getBoundingClientRect();mq.style.transform=`translateX(${(d.top-innerHeight)*.4}px)`;bg.style.opacity=Math.max(0,1-scrollY/(innerHeight*.9))}
 addEventListener("scroll",sc,{passive:true});sc();
-/* counter */
-document.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){let i=0;const t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},40);o.disconnect()}}).observe(el)});
-/* admin */
-function adm(){$("#adm").classList.toggle("on",location.hash==="#admin")}
-addEventListener("hashchange",adm);adm();
-$("#ad").onclick=()=>{const t=$("#a1").value.trim();if(!t)return;extra.push({title:t,cat:$("#a2").value||"Projeto",desc:$("#a3").value,url:$("#a4").value,img:$("#a5").value});try{localStorage.setItem("mvx",JSON.stringify(extra))}catch(e){}["#a1","#a2","#a3","#a4","#a5"].forEach(s=>$(s).value="");render()};
-$("#cp").onclick=()=>{const j=JSON.stringify(extra,null,1);navigator.clipboard&&navigator.clipboard.writeText(j).catch(()=>{});$("#cp").textContent="Copiado"};
-$("#rs").onclick=()=>{extra=[];try{localStorage.removeItem("mvx")}catch(e){}render()};
 $("#more").onclick=()=>{more=!more;render();if(!more)$("#trabalhos").scrollIntoView()};
-render();observe();
-
-const slug=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const md=$("#md");
-function openP(i,keep){const w=all()[i];if(!w)return;const d=DET[w.title]||{},h=(i*47+260)%360;
- const L=(t,r)=>r&&r.length?`<h4>${t}</h4><ul>${r.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
- const bg=w.img?`background-image:url('${w.img}')`:`background-image:linear-gradient(135deg,hsl(${h} 70% 28%),hsl(${(h+50)%360} 80% 12%))`;
- const media=d.video&&window.VSRC?`<video src="${VSRC}" controls playsinline muted loop autoplay></video>`:`<div class="cov" style="${bg}">${w.img?"":mock(w,h)}</div>`;
- const gh=w.url&&/github\.com/.test(w.url),live=w.url&&!gh;
- $("#mb").innerHTML=`<div class="mm">${media}</div><div class="ey" style="margin-top:14px">${w.cat}${d.s?" · "+d.s:""}</div><h3>${w.title}</h3><p>${w.desc||""}</p>${d.p?`<h4>Problema que resolve</h4><p>${d.p}</p>`:""}${L("Funcionalidades",d.f)}${d.t?`<h4>Tecnologias</h4><div class="chips">${d.t.map(x=>`<span>${x}</span>`).join("")}</div>`:""}<div class="cta" style="justify-content:flex-start;margin-top:22px">${live?`<a class="btn" href="${w.url}" target="_blank" rel="noopener">Ver projeto ao vivo ↗</a>`:""}${gh?`<a class="btn" href="${w.url}" target="_blank" rel="noopener">Ver código no GitHub ↗</a>`:""}</div>`;
- if(!md.open)md.showModal();md.scrollTop=0;if(!keep)history.replaceState(null,"","#projeto-"+slug(w.title));}
-md.addEventListener("close",()=>{if(location.hash.startsWith("#projeto-"))history.replaceState(null,"","#trabalhos")});
-$("#mx").onclick=()=>md.close();md.addEventListener("click",e=>{if(e.target===md)md.close()});
-function hp(){const m=location.hash.match(/^#projeto-(.+)$/);if(!m)return;const i=all().findIndex(w=>slug(w.title)===m[1]);if(i>=0)openP(i,1)}
-addEventListener("hashchange",hp);hp();
+render();hp();
