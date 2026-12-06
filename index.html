@@ -4,74 +4,159 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marx Vinicius Bispo | MV NEXUS · Desenvolvedor web</title>
-<meta name="description" content="Portfólio de Marx Vinicius Bispo (MV NEXUS): sites, landing pages e sistemas web. Licenciado em Informática pela UTFPR, pós-graduado em IA. Francisco Beltrão, PR.">
-<meta property="og:title" content="Marx Vinicius Bispo | MV NEXUS"><meta property="og:description" content="Portfólio de desenvolvimento web: projetos, formação e tecnologias."><meta property="og:type" content="website"><meta property="og:url" content="https://mvnexus.vercel.app/"><meta property="og:image" content="https://mvnexus.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05030d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%236d28d9%27/%3E%3Cpath d=%27M10 46V18l10 16 10-16v28M34 18l10 28 10-28%27 fill=%27none%27 stroke=%27white%27 stroke-width=%275%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Portfólio de Marx Vinicius Bispo (MV NEXUS): sites, landing pages, sistemas web e jogos. Licenciado em Informática pela UTFPR, pós-graduado em IA. Francisco Beltrão, PR.">
+<meta property="og:title" content="Marx Vinicius Bispo | MV NEXUS"><meta property="og:description" content="Portfólio de desenvolvimento web: projetos, formação e tecnologias."><meta property="og:type" content="website"><meta property="og:url" content="https://mvnexus.vercel.app/"><meta property="og:image" content="https://mvnexus.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%23ff3b1f%27/%3E%3Cpath d=%27M14 44V20l9 14 9-14v24M36 20l8 24 8-24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%275%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marx Vinicius Bispo","jobTitle":"Desenvolvedor web","brand":"MV NEXUS","email":"marxgama2018@gmail.com","url":"https://github.com/MARX210","sameAs":["https://github.com/MARX210","https://linkedin.com/in/marxbispo001"],"address":{"@type":"PostalAddress","addressLocality":"Francisco Beltrão","addressRegion":"PR","addressCountry":"BR"}}</script>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#trabalhos">Pular para os trabalhos</a>
-<div id="bgv" aria-hidden="true"></div>
-<nav><a class="brand" href="#hero">MV NEXUS</a><div><a href="#trabalhos">Trabalhos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div></nav>
+
+<nav class="nav" data-a="nav">
+  <a class="logo" href="#hero" aria-label="MV NEXUS, início">MV</a>
+  <a href="#hero" class="hide-s">Início</a><a href="#trabalhos">Trabalhos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+</nav>
+
 <main>
-<header id="hero">
-  <div class="hero-c wrap">
-    <h1>Marx Vinicius Bispo</h1>
-    <p class="lead">Sites, sistemas web e jogos, do problema real até o ar. Sempre começando pelo celular.</p>
-    <div class="cta"><a class="btn" href="#destaques">Ver trabalhos</a><a class="btn o wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
-    <dl class="strip"><div><dt>trabalhos</dt><dd id="cnt">0</dd></div><div><dt>em andamento</dt><dd id="cnt2">0</dd></div><div><dt>formações</dt><dd>2</dd></div><div><dt>anos</dt><dd>24</dd></div></dl>
+<!-- HERO -->
+<header id="hero" class="hero">
+  <div class="big" aria-hidden="true" data-b><span>PORTFÓLIO</span></div>
+  <img class="me" src="assets/marx-cut.webp" alt="Marx Vinicius Bispo" width="960" height="984" data-b data-a="foto">
+  <div class="hero-c">
+    <p class="hi" data-b>Olá, eu sou</p>
+    <h1 data-b data-a="título">MARX<br>VINICIUS<i>.</i></h1>
+    <p class="role" data-b data-a="cargo">DESENVOLVEDOR WEB<br>&amp; CRIADOR COM IA</p>
+    <p class="lead" data-b>Crio sites, sistemas web e jogos, do problema real até o ar. Licenciado em Informática pela UTFPR e pós-graduado em Inteligência Artificial. Sempre começando pelo celular.</p>
+    <div class="cta" data-b data-a="botões"><a class="btn" href="#trabalhos">Ver trabalhos <span aria-hidden="true">→</span></a><a class="btn o wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+    <p class="loc mono" data-b>Francisco Beltrão · PR &nbsp;—&nbsp; disponível para projetos</p>
   </div>
-</header>
-<div class="dg" aria-hidden="true"><div class="diag"><div id="mq"></div></div></div>
-
-<section id="destaques"><div class="wrap"><h2>Trabalhos em destaque</h2></div><div class="wrap cases" id="cases"></div></section>
-
-<section id="andamento"><div class="wrap"><h2>Em andamento agora</h2><p class="sub">O que está na bancada. Toque para ver o que cada um vai fazer.</p><div id="wip" class="wip"></div></div></section>
-
-<section id="trabalhos"><div class="wrap">
-  <h2>Todos os trabalhos</h2>
-  <p class="sub">Toque em um projeto para ver o problema que resolve, as funcionalidades e as tecnologias.</p>
-  <div class="filters" id="fl" role="group" aria-label="Filtrar trabalhos"></div>
-  <div class="works" id="wk"></div>
-  <div class="center"><button class="btn o" id="more"></button></div>
-</div></section>
-
-<section id="sobre"><div class="wrap about">
-  <div class="ph"><img src="assets/marx.webp" alt="Marx Vinicius Bispo" width="520" height="650" loading="lazy"></div>
-  <div>
-    <h2>Sobre mim</h2>
-    <p class="sub">Sou desenvolvedor web, formado em Licenciatura em Informática pela UTFPR e pós-graduado em Inteligência Artificial pela Faculdade Iguaçu. Gosto de transformar problemas reais em sistemas simples de usar, do design à publicação, sempre começando pelo celular. MV NEXUS é a marca com a qual assino meus projetos.</p>
-    <ul class="tl" id="formacao">
-      <li><h3>Pós-graduação em Inteligência Artificial</h3><p>Faculdade Iguaçu · Concluída</p></li>
-      <li><h3>Licenciatura em Informática</h3><p>UTFPR · Concluída</p></li>
-      <li><h3>Desenvolvedor independente · MV NEXUS</h3><p>Criação de sites, landing pages e sistemas web, do design à publicação, para negócios locais e projetos próprios.</p></li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="tecnologias"><div class="wrap">
-  <h2>Ferramentas que eu uso</h2>
-  <dl class="tg">
-    <div><dt>Front-end</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Next.js, Vite, Tailwind CSS</dd></div>
-    <div><dt>Back-end e dados</dt><dd>APIs na Vercel, PostgreSQL (Neon), JWT, bcrypt</dd></div>
-    <div><dt>Inteligência artificial</dt><dd>Google Gemini, Genkit</dd></div>
-    <div><dt>Design e motion</dt><dd>Identidade visual, motion design, logo reveal</dd></div>
+  <dl class="stats" data-b data-a="números">
+    <div><dd id="sTot">18</dd><dt>projetos<br>publicados e em obra</dt></div>
+    <div><dd id="sWip">06</dd><dt>na bancada<br>agora</dt></div>
+    <div><dd>02</dd><dt>formações<br>UTFPR · pós em IA</dt></div>
   </dl>
-</div></section>
+</header>
 
-<section id="contato"><div class="wrap center">
-  <h2>Tem um problema para resolver? Vamos conversar.</h2>
-  <p class="sub">Aberto a oportunidades, projetos e trocas de experiência. Francisco Beltrão, PR.</p>
-  <div class="cta"><a class="btn wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="btn o" id="em" href="#">Enviar e-mail</a></div>
-  <p class="mail"><span id="mailtx"></span> <button id="copy" type="button">Copiar</button></p>
-  <div class="soc"><a href="https://github.com/MARX210" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/marxbispo001" target="_blank" rel="noopener">LinkedIn</a></div>
-</div></section>
+<!-- TRABALHOS -->
+<section id="trabalhos" class="sec">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="lab mono" data-b>Trabalhos selecionados</p>
+      <h2 data-b data-a="seção">TRABALHO QUE<br><em>VAI PRO AR.</em></h2></div>
+      <div class="head-r">
+        <p class="sub" data-b>Projetos reais, publicados e usados. Cada um nasceu de um problema de verdade: uma loja que precisava vender, uma escola que precisava organizar, um jogo que precisava existir.</p>
+        <dl class="mini" data-b><div><dd id="mFeat">04</dd><dt>destaques</dt></div><div><dd id="mLive">08</dd><dt>no ar</dt></div><div><dd id="mAll">18</dd><dt>no total</dt></div></dl>
+      </div>
+    </div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<section id="andamento" class="sec tight">
+  <div class="wrap">
+    <p class="lab mono" data-b>Em andamento</p>
+    <h2 class="h2s" data-b>NA BANCADA<br><em>AGORA.</em></h2>
+    <div id="wip" class="wip"></div>
+  </div>
+</section>
+
+<section id="todos" class="sec tight">
+  <div class="wrap">
+    <p class="lab mono" data-b>Arquivo completo</p>
+    <h2 class="h2s" data-b>TODOS OS<br><em>PROJETOS.</em></h2>
+    <div class="filters" id="fl" role="group" aria-label="Filtrar trabalhos" data-b></div>
+    <ol class="rows" id="wk"></ol>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="stack" aria-label="Stack e ferramentas">
+  <p class="lab mono wrap">Stack &amp; ferramentas do dia a dia</p>
+  <div class="mq"><div id="mq"></div></div>
+</section>
+
+<!-- TRAJETÓRIA -->
+<section id="trajetoria" class="sec">
+  <div class="wrap track">
+    <div>
+      <p class="lab mono" data-b>Trajetória</p>
+      <h2 data-b data-a="seção">FEITO RÁPIDO.<br><em>NO AR DE VERDADE.</em></h2>
+      <p class="huge" data-b data-a="número"><span id="hNum">18</span><i>.</i></p>
+      <p class="sub" data-b>projetos entre sites, sistemas, jogos e motion, do primeiro rascunho até o link no ar.</p>
+    </div>
+    <ol class="tl">
+      <li data-b data-a="cargo"><span class="mono">Agora</span><div><h3>Desenvolvedor independente</h3><p>MV NEXUS · sites, landing pages e sistemas web para negócios locais e projetos próprios</p></div></li>
+      <li data-b><span class="mono">Agora</span><div><h3>Sócio · tecnologia e marketing</h3><p>Clínica Amorim Multiprofissional · infraestrutura, conteúdo e desenvolvimento do negócio</p></div></li>
+      <li data-b><span class="mono">Agora</span><div><h3>Professor de Informática</h3><p>Ensino de tecnologia e programação</p></div></li>
+      <li data-b><span class="mono">Pós</span><div><h3>Pós-graduação em Inteligência Artificial</h3><p>Faculdade Iguaçu · concluída</p></div></li>
+      <li data-b><span class="mono">Grad.</span><div><h3>Licenciatura em Informática</h3><p>UTFPR · Francisco Beltrão · concluída</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="sec">
+  <div class="wrap">
+    <p class="lab mono" data-b>Sobre</p>
+    <h2 data-b data-a="seção">NÃO É SÓ CÓDIGO.<br><em>É CÓDIGO QUE RESOLVE.</em></h2>
+    <div class="about">
+      <div>
+        <p class="sub" data-b>Nasci em Altamira, no Pará, estudei sempre em escola pública e entrei na UTFPR de Francisco Beltrão pelo SISU, em 1º lugar. Hoje transformo problemas reais em sistemas simples de usar, do design à publicação. MV NEXUS é a marca com que assino meus projetos.</p>
+        <dl class="skills" data-b data-a="stack">
+          <div><dt>Linguagens</dt><dd>JavaScript, TypeScript, Python, C/C++</dd></div>
+          <div><dt>Front-end</dt><dd>React, Next.js, Vite, Tailwind CSS, Three.js</dd></div>
+          <div><dt>Back-end</dt><dd>Node.js, APIs na Vercel, PostgreSQL (Neon), JWT</dd></div>
+          <div><dt>IA</dt><dd>Google Gemini, Genkit, assistentes por voz</dd></div>
+          <div><dt>Design</dt><dd>Identidade visual, motion design, logo reveal</dd></div>
+        </dl>
+      </div>
+      <div class="how">
+        <ol class="pr">
+          <li data-b><b>01</b><div><h3>Celular primeiro</h3><p>Quase todo cliente chega pelo celular. É ali que o projeto começa.</p></div></li>
+          <li data-b><b>02</b><div><h3>Problema antes do código</h3><p>Entendo o que trava o negócio, depois desenho a solução.</p></div></li>
+          <li data-b><b>03</b><div><h3>Publicar e ajustar</h3><p>Coloco no ar rápido e melhoro com uso real.</p></div></li>
+          <li data-b><b>04</b><div><h3>IA no processo</h3><p>Uso IA para criar mais rápido, sem abrir mão da revisão.</p></div></li>
+        </ol>
+        <blockquote class="quote" data-b data-a="citação"><p>PRIMEIRO O CELULAR. DEPOIS O RESTO.</p><cite>— Marx</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="sec">
+  <div class="wrap contact">
+    <div>
+      <p class="lab mono" data-b>Contato</p>
+      <h2 data-b data-a="seção">BORA TRABALHAR<br><em>JUNTOS.</em></h2>
+      <p class="sub" data-b>Aberto a projetos, sites, sistemas e parcerias. Francisco Beltrão, PR, com atendimento online para qualquer lugar.</p>
+      <ul class="links" data-b data-a="contato">
+        <li><span class="mono">E-mail</span><a id="em" href="#"><span id="mailtx"></span></a><button id="copy" type="button" class="mono">copiar</button></li>
+        <li><span class="mono">WhatsApp</span><a class="wa" href="#" target="_blank" rel="noopener">(93) 99106-0012</a></li>
+        <li><span class="mono">GitHub</span><a href="https://github.com/MARX210" target="_blank" rel="noopener">MARX210</a></li>
+        <li><span class="mono">LinkedIn</span><a href="https://linkedin.com/in/marxbispo001" target="_blank" rel="noopener">marxbispo001</a></li>
+      </ul>
+      <a class="btn wa" href="#" target="_blank" rel="noopener" data-b>Chamar no WhatsApp <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="ship" aria-hidden="true" data-b>COLOCA NO AR<br><em>DE VERDADE.</em></p>
+  </div>
+</section>
 </main>
 
-<dialog id="md" aria-labelledby="mt" autofocus tabindex="-1"><button id="mx" type="button">Fechar</button><div id="mb"></div></dialog>
-<footer><p>© <span id="yr"></span> Marx Vinicius Bispo | MV NEXUS · Francisco Beltrão, PR</p></footer>
-<script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+<footer><p class="mono">© <span id="yr"></span> Marx Vinicius Bispo · MV NEXUS · Francisco Beltrão, PR</p></footer>
+
+<!-- barra dos agentes -->
+<div class="dock" role="group" aria-label="Agentes">
+  <span class="live"><i></i><b id="agN">0</b> agentes no ar</span>
+  <button type="button" id="agT" aria-pressed="true" class="mono">agentes: on</button>
+</div>
+<div id="agents" aria-hidden="true"></div>
+
+<dialog id="md" aria-labelledby="mt" tabindex="-1"><button id="mx" type="button" class="mono">fechar ✕</button><div id="mb"></div></dialog>
+
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
