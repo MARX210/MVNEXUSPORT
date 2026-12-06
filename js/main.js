@@ -42,7 +42,7 @@ function render(){
 render();
 
 const STACK=["React","Next.js","TypeScript","Vite","Tailwind","Node.js","PostgreSQL","Neon","Vercel","Three.js","Gemini","Genkit","Python","C/C++","GitHub","Figma"];
-$("#mq").innerHTML=[...STACK,...STACK].map((s,i)=>`<span${i%4===1?' class="r"':""}>${s}</span><span aria-hidden="true">·</span>`).join("");
+$("#mq").innerHTML=[...STACK,...STACK].map((s,i)=>`<span${i%4===1?' class="r"':""}>${s}</span><span class="dt" aria-hidden="true">·</span>`).join("");
 
 $$(".wa").forEach(a=>a.href="https://wa.me/"+PROFILE.whatsapp+"?text="+encodeURIComponent("Olá, Marx! Vi seu portfólio e quero conversar."));
 $("#em").href="mailto:"+PROFILE.email;$("#mailtx").textContent=PROFILE.email;
