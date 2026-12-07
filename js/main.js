@@ -45,6 +45,7 @@ const STACK=["React","Next.js","TypeScript","Vite","Tailwind","Node.js","Postgre
 $("#mq").innerHTML=[...STACK,...STACK].map((s,i)=>`<span${i%4===1?' class="r"':""}>${s}</span><span class="dt" aria-hidden="true">·</span>`).join("");
 
 $$(".wa").forEach(a=>a.href="https://wa.me/"+PROFILE.whatsapp+"?text="+encodeURIComponent("Olá, Marx! Vi seu portfólio e quero conversar."));
+$$(".bk-wa").forEach(a=>a.href="https://wa.me/"+PROFILE.whatsapp+"?text="+encodeURIComponent("Olá, Marx! Vi no seu portfólio o livro CTRL + ALT + HUMANIDADE e quero saber como conseguir um exemplar."));
 $("#em").href="mailto:"+PROFILE.email;$("#mailtx").textContent=PROFILE.email;
 $("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(PROFILE.email);e.target.textContent="copiado"}catch{e.target.textContent="selecione"}};
 $("#yr").textContent=new Date().getFullYear();
@@ -65,6 +66,18 @@ md.addEventListener("close",()=>{$("#mb").innerHTML="";if(location.hash.startsWi
 $("#mx").onclick=()=>md.close();md.addEventListener("click",e=>{if(e.target===md)md.close()});
 function hp(){const m=location.hash.match(/^#projeto-(.+)$/);if(!m)return;const i=WORKS.findIndex(w=>slug(w.title)===m[1]);if(i>=0)openP(i,1)}
 addEventListener("hashchange",hp);hp();
+
+/* PREFÁCIO DO LIVRO */
+const PREF=["Este livro nasceu de uma pergunta que me acompanha há algum tempo, tanto na sala de aula quanto diante do computador: estamos evoluindo junto com a tecnologia ou apenas aprendendo a depender cada vez mais dela?",
+"Como professor de informática, vejo todos os dias estudantes que usam inteligência artificial com curiosidade e criatividade, e outros que a usam para evitar o esforço de pensar. Como profissional de tecnologia, vejo ferramentas que resolvem em minutos o que antes tomava horas, e vejo também quanto custa confiar em uma resposta que ninguém se deu ao trabalho de compreender. A tecnologia não é o vilão desta história, nem a salvação. É uma ferramenta extraordinária nas mãos de pessoas comuns, e são elas que decidem o que fazer com ela.",
+"Por isso escolhi contar essa discussão por meio de personagens, e não de definições. Em Nova Aurora, uma cidade muito parecida com tantas outras, Lucas, Marina, Roberto e Helena enfrentam dilemas que talvez soem familiares: o trabalho que muda, o estudo que fica fácil demais, a atenção que escapa pelas notificações, o atendimento que ganha velocidade e perde ouvidos. Nenhum deles é herói ou vilão. Todos erram, aprendem e, às vezes, riem de si mesmos.",
+"Ao final de cada capítulo, três pequenas seções acompanham a leitura. A Pausa para pensar propõe uma pergunta. Por trás da tecnologia explica, em linguagem acessível, o conceito que apareceu na história. E Na vida real sugere um exercício simples para levar a discussão para fora do papel. Se preferir, leia apenas a narrativa; se quiser, use as seções como roteiro de conversa em sala de aula, em casa ou no trabalho.",
+"Este livro não é um manual de informática nem um tratado acadêmico, e não pretende dar respostas definitivas. Seu objetivo é mais modesto e, talvez, mais importante: abrir espaço para que cada leitor faça uma pausa e pense em como quer conviver com as máquinas que estamos construindo.",
+"Se, ao fechar a última página, você tiver mais perguntas do que quando começou, considero que o livro cumpriu o seu papel."];
+const bkPre=$("#bkPre");
+if(bkPre)bkPre.onclick=()=>{
+ $("#mb").innerHTML=`<div class="body pref"><p class="mono" style="color:#9b6bff">CTRL + ALT + HUMANIDADE · Prefácio</p><h3 id="mt">Prefácio</h3>${PREF.map(p=>`<p>${esc(p)}</p>`).join("")}<p class="sig">Marx Vinicius Gama Vieira Bispo<br><span class="mono">Francisco Beltrão, 2026</span></p><div class="cta"><a class="btn bk-wa" href="https://wa.me/${PROFILE.whatsapp}?text=${encodeURIComponent("Olá, Marx! Li o prefácio de CTRL + ALT + HUMANIDADE no seu portfólio e quero saber como conseguir um exemplar.")}" target="_blank" rel="noopener">Quero o livro →</a></div></div>`;
+ if(!md.open){md.showModal();md.focus({preventScroll:true})}md.scrollTop=0};
 
 /* ===== CONSTRUÇÃO AO VIVO =====
    Cada bloco nasce como wireframe azul. Um agente (cursor) chega até ele e constrói:
