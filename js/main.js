@@ -42,7 +42,7 @@ function render(){
 render();
 
 const STACK=["React","Next.js","TypeScript","Vite","Tailwind","Node.js","PostgreSQL","Neon","Vercel","Three.js","Gemini","Genkit","Python","C/C++","GitHub","Figma"];
-$("#mq").innerHTML=[...STACK,...STACK].map((s,i)=>`<span${i%4===1?' class="r"':""}>${s}</span><span class="dt" aria-hidden="true">·</span>`).join("");
+faixa($("#mq"),STACK.map((s,i)=>`<span${i%4===1?' class="r"':""}>${s}</span><span class="dt" aria-hidden="true">·</span>`).join(""),60);
 
 $$(".wa").forEach(a=>a.href="https://wa.me/"+PROFILE.whatsapp+"?text="+encodeURIComponent("Olá, Marx! Vi seu portfólio e quero conversar."));
 $$(".bk-wa").forEach(a=>a.href="https://wa.me/"+PROFILE.whatsapp+"?text="+encodeURIComponent("Olá, Marx! Vi no seu portfólio o livro CTRL + ALT + HUMANIDADE e quero saber como conseguir um exemplar."));
@@ -204,3 +204,17 @@ const setOn=v=>{on=v;document.documentElement.classList.toggle("agents-off",!v);
 tog.onclick=()=>setOn(!on);
 setOn(on);
 if(!RM)agents.forEach(run);
+
+/* Faixa rolante: só começa a andar quando o texto e a fonte estão prontos,
+   repete o suficiente para cobrir a tela e anda sempre na mesma velocidade. */
+function faixa(run,html,vel){
+ if(!run||!html||run.dataset.h===html)return;run.dataset.h=html;
+ run.classList.remove('on');run.innerHTML=html;
+ const go=()=>{const w=run.scrollWidth;if(!w)return;
+  const n=Math.max(1,Math.ceil(innerWidth*1.25/w));
+  run.innerHTML=html.repeat(n*2);run.style.setProperty('--dur',(w*n/vel).toFixed(2)+'s');
+  void run.offsetWidth;run.classList.add('on')};
+ (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>requestAnimationFrame(go));
+ if(!run._obs&&'IntersectionObserver'in window){run._obs=new IntersectionObserver(e=>run.classList.toggle('pausa',!e[0].isIntersecting));run._obs.observe(run)}
+ if(!run._rs){let t;run._rs=1;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const h=run.dataset.h;run.dataset.h='';faixa(run,h,vel)},300)})}
+}

@@ -120,7 +120,8 @@ h2{font-size:clamp(3rem,13.5vw,7.2rem)}
 .mq::before,.mq::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
 .mq::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
 .mq::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
-#mq{display:flex;flex-wrap:nowrap;width:max-content;animation:mq 40s linear infinite;-webkit-transform:translate3d(0,0,0);will-change:transform}
+#mq{display:flex;flex-wrap:nowrap;width:max-content;-webkit-transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden}
+#mq.on{animation:mq var(--dur,40s) linear infinite}#mq.pausa{animation-play-state:paused}
 #mq span{flex:none;font:400 clamp(2.2rem,9vw,3.6rem)/1.15 var(--d);text-transform:uppercase;padding:0 18px;color:transparent;-webkit-text-stroke:1.2px #6d6876;white-space:nowrap}
 #mq span.r{color:var(--red);-webkit-text-stroke:0}
 #mq span.dt{color:var(--red);-webkit-text-stroke:0;padding:0 4px}
